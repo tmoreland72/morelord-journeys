@@ -20,7 +20,6 @@ export function createEncounterDieControl({ danger, night = false }) {
     } catch (error) { ui.notifications.error(error.message); }
   });
   label.append(caption, select);
-  if (night) return label;
   const group = document.createElement("fieldset");
   group.className = "ml-field-group";
   const legend = document.createElement("legend");

@@ -1,7 +1,7 @@
 {
   "suite": "morelord-core-smoke",
   "schemaVersion": 1,
-  "startedAt": "2026-12-03T20:01:11.555Z",
+  "startedAt": "2026-12-03T20:04:21.495Z",
   "environment": {
     "foundry": "14.371",
     "system": {
@@ -255,17 +255,17 @@
     {
       "id": "core.character-routing",
       "status": "pass",
-      "durationMs": 0
+      "durationMs": 1
     },
     {
       "id": "core.ignored-users-window",
       "status": "pass",
-      "durationMs": 1482
+      "durationMs": 1538
     },
     {
       "id": "journeys.encounter-dice",
       "status": "pass",
-      "durationMs": 7306
+      "durationMs": 6943
     }
   ],
   "summary": {

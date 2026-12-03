@@ -176,8 +176,10 @@ export class JourneyCampApplication extends BaseJourneyApplication {
       nightHelp.innerHTML = '<i class="fa-solid fa-circle-question"></i>';
       const nightControls = document.createElement("div");
       nightControls.className = "ml-cluster journey-night-controls";
-      nightControls.append(createEncounterDieControl({ danger: Number(context.journey.routeSnapshot.danger), night: true }), rollNight, nightHelp);
-      panel.append(nightControls);
+      nightControls.append(rollNight, nightHelp);
+      const description = document.createElement("p");
+      description.textContent = "Check for events during the night. Results are visible only to the GM.";
+      panel.append(description, createEncounterDieControl({ danger: Number(context.journey.routeSnapshot.danger), night: true }), nightControls);
     }
     const night = nightEncounter;
     if (night?.method === "nightDice") this.#renderNightDice(panel, context);

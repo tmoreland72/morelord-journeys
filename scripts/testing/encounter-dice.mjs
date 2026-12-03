@@ -54,6 +54,10 @@ export async function verifyEncounterDice({ onRendered = async () => {} } = {}) 
     await game.settings.set(ID, "activeJourney", journey); await app.render({ force: true });
     let select = app.element.querySelector('[name="nightEncounterDie"]');
     assert(select?.value === "4", "First night defaults to Danger die, not hard-coded d8.");
+    const override = select.closest(".ml-field-group");
+    assert(override?.querySelector("legend")?.textContent === "Encounter die override", "Night uses the same override fieldset as daytime.");
+    assert(override.previousElementSibling?.textContent.includes("Results are visible only to the GM"), "Night explains private encounter checks.");
+    assert(override.nextElementSibling?.querySelector('[data-action="rollNightEncounter"]'), "Night roll button is below the override section.");
     select.value = "12"; select.dispatchEvent(new Event("change", { bubbles: true }));
     await wait(() => game.settings.get(ID, "nightEncounterDie") === 12, "save last die");
     await app.render({ force: true });
