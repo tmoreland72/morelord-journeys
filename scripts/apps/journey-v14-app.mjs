@@ -1,3 +1,4 @@
+import {activateJourneyNumberControl} from '../ui/number-controls.mjs';
 import { getActiveJourney } from "../foundry/settings-repository.mjs";
 import { roleRollService } from "../services/role-roll-service.mjs";
 import { JourneyCampApplication as BaseJourneyApplication } from "./journey-camp-app.mjs";
@@ -93,6 +94,7 @@ export class JourneyV14Application extends BaseJourneyApplication {
         const delay = document.createElement("fieldset");
         delay.className = "ml-field-group journey-encounter-delay";
         delay.innerHTML = `<legend>Time Delay <button type="button" class="ml-icon-button journey-help-button" data-size="compact" data-variant="ghost" aria-label="Explain encounter time delay" data-tooltip="Explain encounter time delay"><i class="fa-solid fa-circle-question"></i></button></legend><div class="ml-field-group__controls"><label><span>Days</span><input name="encounterDelayDays" type="number" min="0" step="1" value="0"></label><label><span>Thirds</span><select name="encounterDelayThirds"><option value="0">0</option><option value="1">⅓</option><option value="2">⅔</option></select></label></div>`;
+        activateJourneyNumberControl(delay, 'encounterDelayDays', 'Days');
         delay.querySelector("button").addEventListener("click", event => {
           event.preventDefault();
           void foundry.applications.api.DialogV2.prompt({

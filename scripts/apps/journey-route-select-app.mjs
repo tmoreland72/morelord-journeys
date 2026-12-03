@@ -1,7 +1,7 @@
+import {activateJourneyNumberControl} from '../ui/number-controls.mjs';
 import {
   DANGER_OPTIONS,
   DISCOVERY_OPTIONS,
-  LENGTH_OPTIONS,
   LENGTH_THIRD_OPTIONS,
   NAVIGATION_OPTIONS,
   RESOURCE_OPTIONS
@@ -37,7 +37,8 @@ function replaceWithSelect(element, name, options) {
 export class JourneyRouteSelectApplication extends BaseJourneyApplication {
   async _onRender(context, options) {
     await super._onRender(context, options);
-    replaceWithSelect(this.element, "lengthDays", LENGTH_OPTIONS);
+    activateJourneyNumberControl(this.element, 'lengthDays', 'Days');
+    activateJourneyNumberControl(this.element, 'remainingDays', 'Days remaining');
     replaceWithSelect(this.element, "lengthThirds", LENGTH_THIRD_OPTIONS);
     replaceWithSelect(this.element, "danger", DANGER_OPTIONS);
     const dc = getDCConfiguration();

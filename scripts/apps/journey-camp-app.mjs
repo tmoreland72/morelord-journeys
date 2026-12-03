@@ -313,20 +313,8 @@ export class JourneyCampApplication extends BaseJourneyApplication {
       const fields = document.createElement("fieldset");
       fields.className = "ml-field-group";
       const duration = clampEncounterDuration(saved?.hours, 1);
-      fields.innerHTML = '<legend>Encounter Interruption</legend><label><span>Duration (hours)</span><div class="ml-stepper"><button type="button" data-night-decrease aria-label="Decrease encounter duration">-</button><input data-night-hours type="number" min="0" max="8" step="1" readonly value="' + duration + '"><button type="button" data-night-increase aria-label="Increase encounter duration">+</button></div></label>';
-      const durationInput = fields.querySelector('[data-night-hours]');
-      const decrease = fields.querySelector('[data-night-decrease]');
-      const increase = fields.querySelector('[data-night-increase]');
-      const syncDuration = () => {
-        decrease.disabled = Number(durationInput.value) <= 0;
-        increase.disabled = Number(durationInput.value) >= 8;
-      };
-      for (const [button, delta] of [[decrease, -1], [increase, 1]]) button.addEventListener('click', () => {
-        durationInput.value = clampEncounterDuration(Number(durationInput.value) + delta, 0);
-        syncDuration();
-        durationInput.dispatchEvent(new Event('change', { bubbles: true }));
-      });
-      syncDuration();
+      fields.innerHTML = '<legend>Encounter Interruption</legend><label><span>Duration (hours)</span><div class="ml-stepper" data-size="compact"><button type="button" class="ml-icon-button" data-ml-number-step="-1" data-night-decrease aria-label="Decrease encounter duration">-</button><input data-night-hours type="number" min="0" max="8" step="1" readonly value="' + duration + '"><button type="button" class="ml-icon-button" data-ml-number-step="1" data-night-increase aria-label="Increase encounter duration">+</button></div></label>';
+      MorelordCore.ui.activateNumberControls(fields, {inputSelector: '[data-night-hours]'});
       section.append(fields);
       fields.addEventListener("change", async () => {
         try {
@@ -336,12 +324,7 @@ export class JourneyCampApplication extends BaseJourneyApplication {
           await saveActiveJourney(current);
         } catch (error) { ui.notifications.error(error.message); }
       });
-      const open = document.createElement("button");
-      open.type = "button";
-      open.dataset.action = "openMorelordEncounters";
-      open.dataset.nightEncounterId = encounter.id;
-      open.textContent = "Open Morelord Encounters";
-      section.append(open);
+      section.append(createEncountersCallout({encounterId: encounter.id}));
       panel.append(section);
     }
     panel.append(createOutcomeDetails({ cards: [{ title: "Night Encounter Dice", rows: [

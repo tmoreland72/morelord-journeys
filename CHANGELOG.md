@@ -1,5 +1,16 @@
 # Morelord Journeys Changelog
 
+## 0.6.3
+
+### Improvements
+
+- Allow the GM to skip the current travel step for this day only, cancel pending requests, and record the skip without applying additional effects.
+- Restore settings registration so Game Master Foraging can load all configured terrain choices.
+- Use compact Core number controls for encounter interruption duration and Days fields, keeping Thirds as dropdowns.
+- Present night Open Morelord Encounters and Send Long Rest Buttons as shared action callouts.
+- Preserve per-encounter context, duration bounds, and Long Rest eligibility.
+- Remove obsolete interruption rules and retain stored setting identifiers.
+
 ## 0.6.2
 
 ### Fixed

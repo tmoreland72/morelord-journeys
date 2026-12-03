@@ -367,8 +367,9 @@ export class JourneyForagingApplication extends BaseJourneyApplication {
       }
       if (game.user.isGM && eligibleLongRests(active).length) {
         const actions = document.createElement("div");
-        actions.className = "ml-actions";
-        actions.innerHTML = '<button type="button" data-action="sendLongRests">Send Long Rest Buttons</button>';
+        actions.className = "ml-callout journey-action-callout ml-journeys-long-rest-callout";
+        actions.dataset.tone = "success";
+        actions.innerHTML = '<div><strong>Long Rest Recovery</strong><p>Send eligible characters their Long Rest recovery buttons.</p></div><button type="button" class="ml-button" data-action="sendLongRests">Send Long Rest Buttons</button>';
         section.append(actions);
       }
       const eligible = active.currentDay?.peacefulRestEligible ?? [];

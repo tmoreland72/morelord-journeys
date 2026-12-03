@@ -1,4 +1,4 @@
-export function createEncountersCallout({ action = "openMorelordEncounters" } = {}) {
+export function createEncountersCallout({ action = "openMorelordEncounters", encounterId = null } = {}) {
   const callout = document.createElement("aside");
   callout.className = "ml-callout journey-action-callout journey-encounters-callout";
   callout.dataset.tone = "success";
@@ -7,6 +7,7 @@ export function createEncountersCallout({ action = "openMorelordEncounters" } = 
   const open = document.createElement("button");
   open.type = "button";
   open.dataset.action = action;
+  if (encounterId) open.dataset.nightEncounterId = encounterId;
   open.className = "ml-button";
   open.innerHTML = '<i class="fa-solid fa-hydra"></i> Open Morelord Encounters';
   callout.append(copy, open);
