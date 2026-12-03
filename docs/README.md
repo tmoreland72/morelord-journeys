@@ -43,3 +43,11 @@ Developer regression: in Dev1, import `plannerFooterCheck` from `scripts/testing
 Version 0.3.8 adds Long Rest chat actions after Sleep & Shelter, keeps planner actions visible, and corrects watch request labels. Requires Morelord Core 0.3.15 or later.
 
 Version 0.6.2 uses the same food sentence on the **Foraging outcome** and in the Expedition Log, and lists Camp by its watches until rest is resolved. Version 0.6.0 rolls skill checks and Constitution saves through the D&D 5e roll configuration dialog, shows **Open Downtime** on Camp when Morelord Downtime is active, and requires Morelord Core 0.8.2 or later. Chat cards show one **Roll** button. Roll updates refresh the open Journeys window in place. Version 0.5.0 opens Journeys from the **Token Controls** scene control and requires Morelord Core 0.6.0 or later. The **Morelord Journeys** button remains GM-only. Version 0.4.1 lets a rolled night encounter use a **Duration (hours)** of 0. Zero hours does not interrupt the long rest. Version 0.4.0 adds named saved journey setups. GMs can save a planner setup, choose it for a fresh expedition, rename it, or delete it; current actor inventories supply the new journey. See **Saved Journeys** in the GM manual.
+
+## Upcoming: Skip Step
+
+The development build adds **Skip Step** to the GM's footer during an active travel-day step. This is not yet in the published release. It applies only to the current occurrence, leaves future days enabled, and records **Skipped by GM** in the expedition log and a step-skipped chat card.
+
+Choose **Skip Step**, then **Yes** to advance, or **No** to keep the current step. The shared confirmation explains that pending requests are cancelled and results already applied remain. Skipping does not perform missing rolls, grant rewards or rest, spend supplies, or apply a new delay or bonus. Skipping Pace assumes Normal pace; skipping Navigation assumes normal route progress without a bonus. Already applied costs or effects are not reversed. Use **Go Back** for the existing checkpoint/undo workflow.
+
+Disabled steps are still passed over normally. Skip Step is absent while planning, between travel days, after arrival, and at Day Complete; it does not complete the day or end the expedition. No new setting is required. Reload every connected GM client after updating so the authority GM has the new action available.

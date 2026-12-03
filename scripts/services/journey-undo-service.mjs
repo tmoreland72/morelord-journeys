@@ -3,6 +3,16 @@ import { getMorelordSocketChannel, JOURNEY_STATE_SERIAL_KEY } from "../core/more
 import { activeGM } from "./client-request-routing-service.mjs";
 
 export function startJourneyUndo() {
+  getMorelordSocketChannel().on('journey.skipStep', async (expected, execution) => {
+    if (!game.users.get(execution.senderUserId)?.isGM) throw new Error('Only the GM can skip a step.');
+    const {getActiveJourney, saveActiveJourney} = await import('../foundry/settings-repository.mjs');
+    const {skipCurrentPhase} = await import('../domain/engine.mjs');
+    const journey = await getActiveJourney();
+    if (journey?.id !== expected.id || journey.dayNumber !== expected.dayNumber || journey.phase !== expected.phase
+      || (journey.undoGeneration ?? 0) !== expected.undoGeneration) throw new Error('The journey step has changed. Review the current step.');
+    const {skipDisabledPhases} = await import('../core/journey-step-policy.mjs');
+    return saveActiveJourney(skipDisabledPhases(skipCurrentPhase(journey, {userId: execution.senderUserId})));
+  }, {serialize: JOURNEY_STATE_SERIAL_KEY});
   getMorelordSocketChannel().on("journey.goBack", (_data, execution) => {
     if (!game.users.get(execution.senderUserId)?.isGM) throw new Error("Only the GM can go back.");
     return goBackJourney();
@@ -12,6 +22,13 @@ export function startJourneyUndo() {
 export function requestGoBack() {
   if (!game.user?.isGM) throw new Error("Only the GM can go back.");
   return getMorelordSocketChannel().executeAsUser("journey.goBack", {}, activeGM()?.id ?? game.user.id);
+}
+
+export function requestSkipStep(journey) {
+  if (!game.user?.isGM) throw new Error('Only the GM can skip a step.');
+  return getMorelordSocketChannel().executeAsUser('journey.skipStep', {
+    id: journey.id, dayNumber: journey.dayNumber, phase: journey.phase, undoGeneration: journey.undoGeneration ?? 0
+  }, activeGM()?.id ?? game.user.id);
 }
 
 export const UNDO_SETTING = "journeyUndo";

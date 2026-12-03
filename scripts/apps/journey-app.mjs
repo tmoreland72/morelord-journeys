@@ -1,7 +1,7 @@
 import { confirm } from "../../../morelord-core/scripts/ui/confirm-dialog.js";
-import { includedJourneyPhases } from "../core/journey-step-policy.mjs";
+import { includedJourneyPhases, skipDisabledPhases } from "../core/journey-step-policy.mjs";
 import { readNightInterruptions } from "../ui/night-interruption-controls.mjs";
-import { checkpointJourney, canGoBack, requestGoBack } from "../services/journey-undo-service.mjs";
+import { checkpointJourney, canGoBack, requestGoBack, requestSkipStep } from "../services/journey-undo-service.mjs";
 import { renderPreservingScroll } from "../../../morelord-core/scripts/ui/scroll-preservation.js";
 import { actorIdentity } from "../../../morelord-core/scripts/ui/actor-identity.js";
 import { MODULE_ID, TRAVEL_PHASES } from "../domain/constants.mjs";
@@ -13,7 +13,6 @@ import { clearActiveJourney, getActiveJourney, saveActiveJourney } from "../foun
 import { forcedMarchRollService } from "../services/forced-march-roll-service.mjs";
 import { normalizeCampAssignments, validateCampAssignments } from "../domain/camp-watch-rules.mjs";
 import { readCampAssignments } from "../ui/camp-assignment-controls.mjs";
-import { phaseSkipReason } from "../domain/phase-rules.mjs";
 import { displayJourneyRoll } from "../ui/journey-roll-display.mjs";
 import { createDayCompletionPayload } from "../domain/travel-context.mjs";
 import { formatForagingLogResult } from "../domain/foraging-rules.mjs";
@@ -54,6 +53,7 @@ export class JourneyApplication extends HandlebarsApplicationMixin(ApplicationV2
       beginDay: this.#beginDay,
       adjustRemainingTravel: this.#adjustRemainingTravel,
       advancePhase: this.advancePhase,
+      skipStep: this.skipStep,
       completeDay: this.#completeDay,
       endJourney: this.#endJourney,
       clearJourney: this.#clearJourney,
@@ -119,6 +119,7 @@ export class JourneyApplication extends HandlebarsApplicationMixin(ApplicationV2
       ...context,
       hasJourney: true,
       canGoBack: canGoBack(journey),
+      showStepFooter: canGoBack(journey) || (game.user.isGM && TRAVEL_PHASES.includes(phase) && phase !== 'dayComplete'),
       journey,
       route: journey.routeSnapshot,
       isArrived: journey.status === "arrived",
@@ -128,6 +129,7 @@ export class JourneyApplication extends HandlebarsApplicationMixin(ApplicationV2
       remainingThirds: [0, 1, 2].map(value => ({ value, label: value === 1 ? "⅓" : value === 2 ? "⅔" : "0", selected: value === journey.remainingSteps % 3 })),
       displayDayNumber: Math.max(1, journey.dayNumber + (canBeginDay ? 1 : 0)),
       isDayComplete: phase === "dayComplete",
+      canSkipStep: game.user.isGM && TRAVEL_PHASES.includes(phase) && phase !== 'dayComplete',
       progress: {
         current: journey.progressSteps,
         total: length,
@@ -157,7 +159,7 @@ export class JourneyApplication extends HandlebarsApplicationMixin(ApplicationV2
         results: (journey.currentDay?.forcedMarchResults ?? []).map(entry => ({ ...entry, identityHtml: actorIdentity({ ...journey.travelers.find(traveler => traveler.actorUuid === entry.actorUuid), ...entry }) }))
       },
       pressOnDC: getDCConfiguration().pressOn,
-      recentLog: journey.log.filter(entry => entry.type !== "phaseRecorded" || includedJourneyPhases(journey, entry.dayNumber).includes(entry.data?.phase ?? entry.phase)).slice(-12).reverse().map(entry => ({
+      recentLog: journey.log.filter(entry => entry.type !== "phaseRecorded" || entry.data?.result?.reason === "gm" || includedJourneyPhases(journey, entry.dayNumber).includes(entry.data?.phase ?? entry.phase)).slice(-12).reverse().map(entry => ({
         ...entry,
         label: entry.type === "phaseRecorded"
           ? game.i18n.localize(`MORELORD_JOURNEYS.Phases.${entry.data.phase}`)
@@ -342,6 +344,21 @@ export class JourneyApplication extends HandlebarsApplicationMixin(ApplicationV2
     }
   }
 
+  static async skipStep(event, target) {
+    if (!game.user.isGM) return;
+    globalThis.MorelordCore.ui.setDisabled(target, 'Skip pending.\nConfirm or cancel the current skip.');
+    try {
+      const source = await getActiveJourney();
+      const label = game.i18n.localize(`MORELORD_JOURNEYS.Phases.${source.phase}`);
+      if (!await confirm({title: 'Skip Step', content: `<p>Skip ${foundry.utils.escapeHTML(label)} for this travel day?</p><p>Pending requests will be cancelled. Results already applied remain. Future days are unchanged.</p>`})) return;
+      await requestSkipStep(source);
+
+      this._resetScrollOnNextRender = true;
+      await this.render({force: true});
+    } catch (error) { this.#notifyError(error); }
+    finally { if (target.isConnected) globalThis.MorelordCore.ui.setDisabled(target, ''); }
+  }
+
   static async #endJourney(event) {
     event?.preventDefault();
     const journey = await getActiveJourney();
@@ -504,6 +521,7 @@ export class JourneyApplication extends HandlebarsApplicationMixin(ApplicationV2
     if (entry.type === "progressModifierAdded") return `${entry.data.label}: ${formatDistance(entry.data.steps)}`;
     if (entry.type !== "phaseRecorded") return "";
     const result = entry.data?.result ?? {};
+    if (result.skipped) return "Skipped by GM";
     const phase = entry.data?.phase;
     if (phase === "weather") return result.generated ? `${result.generated.label}${result.extreme ? " (extreme)" : ""}` : result.extreme ? "Extreme weather" : "No generated weather";
     if (phase === "pace") return result.pace ?? "";
@@ -523,18 +541,7 @@ export class JourneyApplication extends HandlebarsApplicationMixin(ApplicationV2
     return "Resolved";
   }
 
-  static #skipDisabledPhases(source) {
-    let journey = source;
-    const skipReason = () => phaseSkipReason({ phase: journey.phase, pace: journey.currentDay?.pace, enabled: isPhaseEnabled(journey.phase, journey) });
-    while (journey.phase && journey.phase !== "dayComplete" && skipReason()) {
-      const phase = journey.phase;
-      const result = { skipped: true, reason: skipReason() };
-      if (phase === "pace") result.pace = "normal";
-      if (phase === "navigation") result.outcome = "success";
-      journey = recordPhase(journey, phase, result);
-    }
-    return journey;
-  }
+  static #skipDisabledPhases(source) { return skipDisabledPhases(source); }
 
   #notifyError(error) {
     globalThis.MorelordCore?.telemetry?.error(MODULE_ID, "journey.action", error);

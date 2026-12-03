@@ -145,3 +145,17 @@ export function completeTravelDay(source) {
   }
   return journey;
 }
+
+/** Skip only this day's current step; no rolls, rewards, rest, or costs are applied. */
+export function skipCurrentPhase(source, {userId = null} = {}) {
+  const phase = source.phase;
+  if (!TRAVEL_PHASES.includes(phase) || phase === 'dayComplete') throw new JourneyValidationError('There is no travel step to skip.');
+  const result = {skipped: true, reason: 'gm', userId};
+  if (phase === 'pace') result.pace = 'normal';
+  if (phase === 'navigation') result.outcome = 'success';
+  const journey = recordPhase(source, phase, result);
+  for (const key of Object.keys(journey.currentDay)) {
+    if (key.startsWith('pending')) journey.currentDay[key] = Array.isArray(journey.currentDay[key]) ? [] : null;
+  }
+  return journey;
+}

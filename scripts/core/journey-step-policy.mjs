@@ -1,3 +1,4 @@
+import {recordPhase} from '../domain/engine.mjs';
 import { MODULE_ID, TRAVEL_PHASES } from "../domain/constants.mjs";
 import { phaseSkipReason } from "../domain/phase-rules.mjs";
 
@@ -18,3 +19,16 @@ export function includedJourneyPhases(journey, dayNumber = journey.dayNumber) {
     && !day?.phases?.[phase]?.skipped
     && !entries.some(entry => entry.data?.phase === phase && entry.data?.result?.skipped));
 }
+
+export function skipDisabledPhases(source) {
+    let journey = source;
+    const skipReason = () => phaseSkipReason({ phase: journey.phase, pace: journey.currentDay?.pace, enabled: isPhaseEnabled(journey.phase, journey) });
+    while (journey.phase && journey.phase !== "dayComplete" && skipReason()) {
+      const phase = journey.phase;
+      const result = { skipped: true, reason: skipReason() };
+      if (phase === "pace") result.pace = "normal";
+      if (phase === "navigation") result.outcome = "success";
+      journey = recordPhase(journey, phase, result);
+    }
+    return journey;
+  }

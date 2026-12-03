@@ -262,3 +262,11 @@ For a return trip, choose Neverwinter to Phandalin, exchange Origin and Destinat
 ### End and clear confirmations
 
 **End Journey** and the clear-journey action use Core's shared confirmation. **No** is selected by default. Choosing **No** or closing the dialog leaves the active expedition intact; **Yes** performs the requested action.
+
+## Upcoming: Skip Step
+
+The development build adds **Skip Step** to the GM's footer during an active travel-day step. This is not yet in the published release. It applies only to the current occurrence, leaves future days enabled, and records **Skipped by GM** in the expedition log and a step-skipped chat card.
+
+Choose **Skip Step**, then **Yes** to advance, or **No** to keep the current step. The shared confirmation explains that pending requests are cancelled and results already applied remain. Skipping does not perform missing rolls, grant rewards or rest, spend supplies, or apply a new delay or bonus. Skipping Pace assumes Normal pace; skipping Navigation assumes normal route progress without a bonus. Already applied costs or effects are not reversed. Use **Go Back** for the existing checkpoint/undo workflow.
+
+Disabled steps are still passed over normally. Skip Step is absent while planning, between travel days, after arrival, and at Day Complete; it does not complete the day or end the expedition. No new setting is required. Reload every connected GM client after updating so the authority GM has the new action available.

@@ -7,7 +7,8 @@ import {
   beginTravelDay,
   completeTravelDay,
   readyJourney,
-  recordPhase
+  recordPhase,
+  skipCurrentPhase
 } from "../../scripts/domain/engine.mjs";
 import { createJourney } from "../../scripts/domain/journey.mjs";
 import { createRoute } from "../../scripts/domain/route.mjs";
@@ -165,4 +166,25 @@ test("daily route ratings are applied at day start and earlier ratings stay in t
   const second = beginTravelDay(completed, { ...ratings, danger: 1 });
   assert.equal(second.routeSnapshot.danger, 1);
   assert.equal(second.log.filter(entry => entry.type === "dayStarted")[0].data.routeRatings.danger, 4);
+});
+
+
+test('Skip advances each current step once, cancels requests, and affects only this day', () => {
+ let journey=beginTravelDay(readyJourney(makeJourney()));
+ for(const phase of TRAVEL_PHASES.slice(0,-1)) {
+  journey.currentDay.pendingRoleRoll={id:'old'};
+  journey.currentDay.pendingForagingRolls=[{id:'old'}];
+  const before=structuredClone(journey.steps);
+  journey=skipCurrentPhase(journey,{userId:'gm'});
+  assert.equal(journey.currentDay.phases[phase].skipped,true);
+  assert.equal(journey.currentDay.pendingRoleRoll,null);
+  assert.deepEqual(journey.currentDay.pendingForagingRolls,[]);
+  assert.deepEqual(journey.steps,before);
+ }
+ assert.equal(journey.currentDay.pace,'normal');
+ assert.equal(journey.currentDay.phases.navigation.outcome,'success');
+ assert.deepEqual(journey.currentDay.progressModifiers,[]);
+ assert.throws(()=>skipCurrentPhase(journey),/no travel step/);
+ journey=beginTravelDay(completeTravelDay(journey));
+ assert.equal(journey.phase,'weather');assert.deepEqual(journey.currentDay.phases,{});
 });

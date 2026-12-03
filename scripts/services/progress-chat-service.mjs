@@ -23,6 +23,7 @@ function describe(entry, journey) {
     const phase = entry.data?.phase ?? entry.phase;
     const phases = includedJourneyPhases(journey, entry.dayNumber);
     const index = phases.indexOf(phase);
+    if (entry.data?.result?.reason === 'gm') return {icon: 'fa-forward-step', title: `${game.i18n.localize(`MORELORD_JOURNEYS.Phases.${phase}`)} Skipped`, body: `The GM skipped this step for day ${entry.dayNumber}.`};
     if (entry.data?.result?.skipped || index < 0) return null;
     const label = game.i18n.localize(`MORELORD_JOURNEYS.Phases.${phase}`);
     return { icon: "fa-person-hiking", title: `${label} Complete`, body: `Day ${entry.dayNumber}, step ${index + 1} of ${phases.length} is complete.` };
