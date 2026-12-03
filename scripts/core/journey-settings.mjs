@@ -2,7 +2,7 @@ import { PHASE_SETTING_KEYS, JOURNEY_STEP_KEYS, isPhaseEnabled } from "./journey
 export { PHASE_SETTING_KEYS, JOURNEY_STEP_KEYS, isPhaseEnabled };
 import { JourneySettingsApplication } from "../apps/journey-settings-app.mjs";
 import { MODULE_ID } from "../domain/constants.mjs";
-import { DAY_ENCOUNTER_DICE, DEFAULT_NIGHT_ENCOUNTER_CONFIGURATION, nightEncounterConfiguration } from "../domain/encounter-rules.mjs";
+import { DEFAULT_NIGHT_ENCOUNTER_CONFIGURATION, nightEncounterConfiguration } from "../domain/encounter-rules.mjs";
 
 export const NIGHT_CHECK_INTERVAL_SETTING = "nightCheckIntervalHours";
 export const getNightCheckInterval = () => game.settings.get(MODULE_ID, NIGHT_CHECK_INTERVAL_SETTING) === 1 ? 1 : 2;
@@ -11,10 +11,6 @@ export const NIGHT_ENCOUNTER_CONFIGURATION_SETTING = "nightEncounterConfiguratio
 export const getNightEncounterConfiguration = () => nightEncounterConfiguration(game.settings.get(MODULE_ID, NIGHT_ENCOUNTER_CONFIGURATION_SETTING) ?? {});
 
 export const DAY_ENCOUNTER_DIE_SETTING = "dayEncounterDie";
-export function getDayEncounterDie() {
-  const faces = Number(game.settings.get(MODULE_ID, DAY_ENCOUNTER_DIE_SETTING));
-  return DAY_ENCOUNTER_DICE.includes(faces) ? faces : 6;
-}
 
 export const SUPPRESS_SLEEP_DEPRIVATION_EXHAUSTION_SETTING = "suppressSleepDeprivationExhaustion";
 export const NIGHT_ENCOUNTERS_SETTING = "enableNightEncounters";
@@ -33,7 +29,6 @@ export const DEFAULT_DC_CONFIGURATION = Object.freeze({
   sleepDeprivationIncrease: 5
 });
 export const JOURNEY_PLANNER_DEFAULTS_SETTING = "journeyPlannerDefaults";
-
 
 export function registerJourneySettings() {
   game.settings.register(MODULE_ID, "savedJourneys", {
@@ -88,7 +83,6 @@ export function registerJourneySettings() {
     scope: "world", config: false, type: Object, default: DEFAULT_DC_CONFIGURATION, restricted: true
   });
 }
-
 
 export function getJourneyStepDefaults() {
   const fields = game.settings.get(MODULE_ID, JOURNEY_PLANNER_DEFAULTS_SETTING)?.fields ?? {};
