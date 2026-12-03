@@ -175,7 +175,7 @@ export class JourneyCampApplication extends BaseJourneyApplication {
       nightHelp.dataset.tooltip = "Explain night encounter outcomes";
       nightHelp.innerHTML = '<i class="fa-solid fa-circle-question"></i>';
       const nightControls = document.createElement("div");
-      nightControls.className = "ml-cluster journey-night-controls";
+      nightControls.className = "ml-actions journey-night-controls";
       nightControls.append(rollNight, nightHelp);
       const description = document.createElement("p");
       description.textContent = "Check for events during the night. Results are visible only to the GM.";

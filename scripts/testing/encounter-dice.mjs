@@ -58,6 +58,7 @@ export async function verifyEncounterDice({ onRendered = async () => {} } = {}) 
     assert(override?.querySelector("legend")?.textContent === "Encounter die override", "Night uses the same override fieldset as daytime.");
     assert(override.previousElementSibling?.textContent.includes("Results are visible only to the GM"), "Night explains private encounter checks.");
     assert(override.nextElementSibling?.querySelector('[data-action="rollNightEncounter"]'), "Night roll button is below the override section.");
+    assert(getComputedStyle(override.nextElementSibling.querySelector('[data-action="rollNightEncounter"]')).flexGrow === "0", "Night action keeps its natural width like the daytime button.");
     select.value = "12"; select.dispatchEvent(new Event("change", { bubbles: true }));
     await wait(() => game.settings.get(ID, "nightEncounterDie") === 12, "save last die");
     await app.render({ force: true });
