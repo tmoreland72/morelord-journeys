@@ -4,14 +4,14 @@ description: Install, configure, and run complete expeditions with Morelord Jour
 slug: morelord-journeys/gm-manual
 product: morelord-journeys
 audience: game-master
-version: 0.6.1
+version: 0.6.2
 foundry: 14
 order: 10
 ---
 
 # Morelord Journeys: Game Master Manual
 
-The **Morelord Journeys** button on **Morelord Tools**, and the expedition dashboard, are GM-only. Players follow public progress updates and respond to their characters’ chat roll requests; they cannot create, edit, advance, or clear journeys.
+The **Morelord Journeys** button on **Token Controls**, and the expedition dashboard, are GM-only. Players follow public progress updates and respond to their characters’ chat roll requests; they cannot create, edit, advance, or clear journeys.
 
 ## Requirements
 
@@ -30,9 +30,13 @@ Install the module using this manifest URL:
 
 Enable **Morelord Core** and **Morelord Journeys** in the world. Reload the world after installing or updating so Foundry loads the current module JavaScript and socket services.
 
+## Game Settings
+
+A GM can open **Configure Settings → Morelord Journeys → Configure Journeys**. **Save Changes** saves the world settings and closes the window after every write succeeds. A failed save leaves the window open for retry. Closing without saving discards edits.
+
 ## Opening Journeys
 
-Open **Morelord Tools** on the left scene-controls bar and select **Morelord Journeys**, the hiking-person button. If Journeys is not ready, that button warns "Morelord Journeys is still initializing." Opening Journeys refreshes the Supply Manifest from the current party and traveler inventories. The refresh button remains available when inventory changes while the window is already open.
+Open **Token Controls** on the left scene-controls bar and select **Morelord Journeys**, the hiking-person button. If Journeys is not ready, that button warns "Morelord Journeys is still initializing." Opening Journeys refreshes the Supply Manifest from the current party and traveler inventories. The refresh button remains available when inventory changes while the window is already open.
 
 ## Planning a journey
 
@@ -253,3 +257,8 @@ Configure the full planner setup, then click **Save Journey**, between **Save as
 Choosing restores route, travel time, ratings, enabled steps, party, individual Long Rest hours, and roles. Saved journeys contain no inventory or supply quantities. Choosing a saved journey loads only its setup; creating a journey reads supplies from current actor inventories. Missing actors are omitted, and roles should be reviewed. Loading never starts travel or changes world defaults; click **Create Journey** to begin a fresh journey without old progress, rolls, or interruptions.
 
 For a return trip, choose Neverwinter to Phandalin, exchange Origin and Destination, and save under Phandalin to Neverwinter. For camping, save the desired location and enabled Camp, Night Encounters, and Sleep & Shelter steps, disabling travel steps as appropriate. Existing positive route-length and role requirements apply. **Save as Default** remains independent of named journeys.
+
+
+### End and clear confirmations
+
+**End Journey** and the clear-journey action use Core's shared confirmation. **No** is selected by default. Choosing **No** or closing the dialog leaves the active expedition intact; **Yes** performs the requested action.

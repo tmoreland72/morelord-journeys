@@ -1,3 +1,4 @@
+import { confirm } from "../../../morelord-core/scripts/ui/confirm-dialog.js";
 import { includedJourneyPhases } from "../core/journey-step-policy.mjs";
 import { readNightInterruptions } from "../ui/night-interruption-controls.mjs";
 import { checkpointJourney, canGoBack, requestGoBack } from "../services/journey-undo-service.mjs";
@@ -345,8 +346,8 @@ export class JourneyApplication extends HandlebarsApplicationMixin(ApplicationV2
     event?.preventDefault();
     const journey = await getActiveJourney();
     if (journey?.status !== "arrived") return this.#notifyError(new Error("Only an arrived expedition can be ended."));
-    const confirmed = await foundry.applications.api.DialogV2.confirm({
-      window: { title: "End Journey" },
+    const confirmed = await confirm({
+      title: "End Journey", danger: true,
       content: `<p>End <strong>${foundry.utils.escapeHTML(journey.name)}</strong> and return to the journey planner?</p><p>The completed journey will no longer be shown as the active expedition.</p>`
     });
     if (!confirmed) return;
@@ -356,8 +357,8 @@ export class JourneyApplication extends HandlebarsApplicationMixin(ApplicationV2
   }
 
   static async #clearJourney() {
-    const confirmed = await foundry.applications.api.DialogV2.confirm({
-      window: { title: game.i18n.localize("MORELORD_JOURNEYS.Clear.Title") },
+    const confirmed = await confirm({
+      title: game.i18n.localize("MORELORD_JOURNEYS.Clear.Title"), danger: true,
       content: `<p>${game.i18n.localize("MORELORD_JOURNEYS.Clear.Content")}</p>`
     });
     if (!confirmed) return;
@@ -467,17 +468,17 @@ export class JourneyApplication extends HandlebarsApplicationMixin(ApplicationV2
   static async #showDiscoveryOutcomes(event) {
     event.preventDefault();
     const rows = ["01–10 Tracks or trail", "11–20 Distant sight", "21–30 Sound", "31–40 Remains or abandoned gear", "41–50 Natural feature", "51–60 Ruin or structure", "61–70 Creature activity", "71–80 Social sign", "81–90 Hazard warning", "91–100 Magical anomaly"];
-    await foundry.applications.api.DialogV2.prompt({ window: { title: "Discovery d100 Outcomes", icon: "fa-solid fa-circle-question" }, content: `<div class="ml-journeys-help-content"><section><h3>Use</h3><ul><li>Roll or choose a category.</li><li>Present a clue, not the full discovery.</li><li>A failed Observer check costs no time.</li></ul></section><section><h3>d100 Results</h3><ul>${rows.map(row => `<li>${row}</li>`).join("")}</ul></section></div>`, ok: { label: "Close" } });
+    await foundry.applications.api.DialogV2.prompt({ title: "Discovery d100 Outcomes", icon: "fa-solid fa-circle-question", danger: true, content: `<div class="ml-journeys-help-content"><section><h3>Use</h3><ul><li>Roll or choose a category.</li><li>Present a clue, not the full discovery.</li><li>A failed Observer check costs no time.</li></ul></section><section><h3>d100 Results</h3><ul>${rows.map(row => `<li>${row}</li>`).join("")}</ul></section></div>`, ok: { label: "Close" } });
   }
 
   static async #showEncounterOutcomes(event) {
     event.preventDefault();
-    await foundry.applications.api.DialogV2.prompt({ window: { title: "Day Encounter Dice" }, content: '<div class="ml-app ml-app-shell ml-dialog-shell"><p>Danger 0–5 selects d20, d12, d10, d8, d6, d4. Each traveler rolls once. Pool all results: each 1 triggers an encounter; maximums cancel encounters except on d4 and d6. Only GMs see results.</p></div>', ok: { label: "Close" } });
+    await foundry.applications.api.DialogV2.prompt({ title: "Day Encounter Dice", danger: true, content: '<div class="ml-app ml-app-shell ml-dialog-shell"><p>Danger 0–5 selects d20, d12, d10, d8, d6, d4. Each traveler rolls once. Pool all results: each 1 triggers an encounter; maximums cancel encounters except on d4 and d6. Only GMs see results.</p></div>', ok: { label: "Close" } });
   }
 
   static async #showNightEncounterOutcomes(event) {
     event.preventDefault();
-    await foundry.applications.api.DialogV2.prompt({ window: { title: "Night Encounter Dice" }, content: '<div class="ml-app ml-app-shell ml-dialog-shell"><p>Use the Danger die: 0–5 selects d20, d12, d10, d8, d6, d4. Roll once per watch, or once per hour using Journeys Settings. Pool the eight-hour night before play. Each 1 triggers an encounter; a campfire also triggers on 2. Maximums cancel the latest triggered periods first, except on d4 and d6. Resolve each remaining encounter at its listed time. One Perception check covers each affected watch. The GM decides encounter type and actual rest interruptions. This method does not award the old d100 Peaceful Rest result.</p></div>', ok: { label: "Close" } });
+    await foundry.applications.api.DialogV2.prompt({ title: "Night Encounter Dice", danger: true, content: '<div class="ml-app ml-app-shell ml-dialog-shell"><p>Use the Danger die: 0–5 selects d20, d12, d10, d8, d6, d4. Roll once per watch, or once per hour using Journeys Settings. Pool the eight-hour night before play. Each 1 triggers an encounter; a campfire also triggers on 2. Maximums cancel the latest triggered periods first, except on d4 and d6. Resolve each remaining encounter at its listed time. One Perception check covers each affected watch. The GM decides encounter type and actual rest interruptions. This method does not award the old d100 Peaceful Rest result.</p></div>', ok: { label: "Close" } });
   }
 
   static async #requestForcedMarchRolls(event) {
