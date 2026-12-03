@@ -2,7 +2,7 @@ import { PHASE_SETTING_KEYS, JOURNEY_STEP_KEYS, isPhaseEnabled } from "./journey
 export { PHASE_SETTING_KEYS, JOURNEY_STEP_KEYS, isPhaseEnabled };
 import { JourneySettingsApplication } from "../apps/journey-settings-app.mjs";
 import { MODULE_ID } from "../domain/constants.mjs";
-import { DEFAULT_NIGHT_ENCOUNTER_CONFIGURATION, nightEncounterConfiguration } from "../domain/encounter-rules.mjs";
+import { DAY_ENCOUNTER_DICE, DEFAULT_NIGHT_ENCOUNTER_CONFIGURATION, nightEncounterConfiguration } from "../domain/encounter-rules.mjs";
 
 export const NIGHT_CHECK_INTERVAL_SETTING = "nightCheckIntervalHours";
 export const getNightCheckInterval = () => game.settings.get(MODULE_ID, NIGHT_CHECK_INTERVAL_SETTING) === 1 ? 1 : 2;
