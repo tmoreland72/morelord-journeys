@@ -40,7 +40,7 @@ Open **Token Controls** on the left scene-controls bar and select **Morelord Jou
 
 ## Planning a journey
 
-**Save as Default**, **Save Journey**, and **Create Journey** stay visible in the bottom footer while the planner content scrolls.
+**Save as Default**, **Save Journey**, and **Start Journey** stay visible in the bottom footer while the planner content scrolls.
 
 Enter the origin and destination in **Journey Distance**, then choose the planned travel time. The journey is identified as Origin → Destination; separate journey and route names are not needed. The creation sections appear in this order: **Journey Distance**, **Expedition Party**, **Route Ratings**, **Expedition Roles**, and **Supply Manifest**. Every creation section includes a description and can be collapsed; its last state is remembered per user and world in the current browser.
 
@@ -203,7 +203,7 @@ Journeys reads places from Morelord Core's shared Locations. Create and edit tho
 
 The shared Location linked to the open Scene is Core's current Location.
 
-**Create Journey** leaves the expedition without a shared Location. Each new travel day copies whatever place the expedition currently stores. With none stored, or when that place is no longer in Core, Journeys reports the day as **On the Road**. On the Road is a stand-in for the travel day. It has no settlement facilities, and Core's Location list is unchanged.
+**Start Journey** leaves the expedition without a shared Location. Each new travel day copies whatever place the expedition currently stores. With none stored, or when that place is no longer in Core, Journeys reports the day as **On the Road**. On the Road is a stand-in for the travel day. It has no settlement facilities, and Core's Location list is unchanged.
 
 The Journeys window has no list of shared Locations. **Origin** and **Destination** name the route. Another Morelord module can store a shared Location on the active expedition through Journeys' travel context. Only a GM can make that change. The place is saved on the expedition and on the current travel day, and Journeys records the change for modules that are listening. Facilities recorded only for the journey stay on the expedition. The Location in Core keeps the facilities saved there.
 
@@ -250,11 +250,11 @@ The GM can use the **Reject encounter** trash icon beside each rolled encounter 
 
 ## Saved Journeys
 
-Configure the full planner setup, then click **Save Journey**, between **Save as Default** and **Create Journey**. A popup asks for **Journey Name**; choose **Save Journey** to store it or close the popup to cancel. Saving the same name updates that setup.
+Configure the full planner setup, then click **Save Journey**, between **Save as Default** and **Start Journey**. A popup asks for **Journey Name**; choose **Save Journey** to store it or close the popup to cancel. Saving the same name updates that setup.
 
 **Choose Saved Journey** appears immediately above **Journey Steps**, only when a saved setup exists. It opens a manager with the same list-and-editor layout as Location Manager. Select a journey on the left to review its route and duration and edit **Journey Name**. **Select Journey** is the first, primary button; it fills the planner and closes the manager. The **Save Journey** button with its disk icon saves the edited name, and **Delete** with its trash icon removes the selected preset. Both actions close the manager after succeeding; errors leave it open. There is no Saved Journeys section on the planner.
 
-Choosing restores route, travel time, ratings, enabled steps, party, individual Long Rest hours, and roles. Saved journeys contain no inventory or supply quantities. Choosing a saved journey loads only its setup; creating a journey reads supplies from current actor inventories. Missing actors are omitted, and roles should be reviewed. Loading never starts travel or changes world defaults; click **Create Journey** to begin a fresh journey without old progress, rolls, or interruptions.
+Choosing restores route, travel time, ratings, enabled steps, party, individual Long Rest hours, and roles. Saved journeys contain no inventory or supply quantities. Choosing a saved journey loads only its setup; creating a journey reads supplies from current actor inventories. Missing actors are omitted, and roles should be reviewed. Loading never starts travel or changes world defaults; click **Start Journey** to begin a fresh journey without old progress, rolls, or interruptions.
 
 For a return trip, choose Neverwinter to Phandalin, exchange Origin and Destination, and save under Phandalin to Neverwinter. For camping, save the desired location and enabled Camp, Night Encounters, and Sleep & Shelter steps, disabling travel steps as appropriate. Existing positive route-length and role requirements apply. **Save as Default** remains independent of named journeys.
 
@@ -293,3 +293,8 @@ In **Day Encounters**, the GM's **Encounter die override** section contains **Da
 In **Camp**, **Night encounter die** offers the same seven dice in **Encounter die override**, above **Roll Night Encounter**. Choosing a die saves it immediately as a GM-only world setting. The last selected or rolled die is the default on later nights, even if Danger changes or another journey starts. Until a die has been used, the current Danger die is the initial default. For example, selecting d12 retains d12 on the next night with Danger 5. This control appears only before the night has been rolled and only for the GM. Frequency still comes from **Night encounter frequency**: four two-hour checks or eight hourly checks.
 
 Both workflows validate and resolve against the selected die. A 1 triggers an encounter; a visible campfire also triggers on 2 at night. Maximums cancel encounters on d8, d10, d12, d20, and d100; d4 and d6 do not cancel. Existing saved rolls and pending requests keep their original die and results.
+
+
+## Planner and day controls (next update)
+
+After version 0.6.3, the planner primary action is **Start Journey**. It starts a fresh journey using the current planner setup; the underlying action and saved setup keys are unchanged. Every editable whole-day value uses Core number controls: **Days** in **Route Length**, **Days remaining** in **Adjust Remaining Travel**, **Days** in encounter **Time Delay**, and **Days** in Discovery **Time Cost**. Discovery Time Cost defaults to 0, accepts whole numbers of 0 or more with no fixed maximum, and is disabled at 0 after a failed check because no time is charged. Use **Thirds** to add 0, one third, or two thirds of a day. Investigating successfully charges the entered days plus thirds; ignoring the lead can remain at 0.

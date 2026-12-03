@@ -118,9 +118,10 @@ export class JourneyOrchestrationApplication extends BaseJourneyApplication {
         if (result.outcome !== "success") {
           days.value = "0";
           thirds.value = "0";
-          days.disabled = true;
-          thirds.disabled = true;
-          days.dataset.tooltip = "A failed discovery check reveals no lead and costs no time.";
+          const reason = "Discovery check failed.\nNo lead was revealed and no time is charged.";
+          for (const control of [days, thirds, ...(days.closest('.ml-stepper')?.querySelectorAll('[data-ml-number-step]') ?? [])]) {
+            MorelordCore.ui.setDisabled(control, reason);
+          }
         }
       }
     } else {

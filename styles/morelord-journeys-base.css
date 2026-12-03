@@ -5,7 +5,7 @@
 .journey-phases span { align-items: center; background: var(--ml-color-window); border: 2px solid var(--ml-color-border); border-radius: 50%; display: flex; height: 32px; justify-content: center; position: relative; width: 32px; }
 .journey-phases span.active { border-color: var(--ml-color-accent); box-shadow: 0 0 0 3px color-mix(in srgb,var(--ml-color-accent) 25%,transparent); }
 .journey-phases span.complete { background: var(--ml-color-accent); color: var(--ml-color-on-accent); }
-.ml-journeys-window :is(.journey-discovery-cost,.journey-encounter-delay) { width: calc((100% - var(--ml-space-3)) / 2); margin: 0; }
+.ml-journeys-window :is(.journey-discovery-cost,.journey-encounter-delay) { width: min(100%, max(24rem, calc((100% - var(--ml-space-3)) / 2))); margin: 0; }
 @media (max-width: 700px) { .ml-journeys-window :is(.journey-discovery-cost,.journey-encounter-delay) { width: 100%; } }
 .ml-journeys-window .journey-press-on-control { align-items: center; display: flex; flex-wrap: wrap; gap: var(--ml-space-3); }
 .ml-journeys-window .journey-forced-march-requests { display: grid; gap: var(--ml-space-2); margin-top: 0; }

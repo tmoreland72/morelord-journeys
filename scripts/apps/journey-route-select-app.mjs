@@ -39,6 +39,7 @@ export class JourneyRouteSelectApplication extends BaseJourneyApplication {
     await super._onRender(context, options);
     activateJourneyNumberControl(this.element, 'lengthDays', 'Days');
     activateJourneyNumberControl(this.element, 'remainingDays', 'Days remaining');
+    activateJourneyNumberControl(this.element, 'discoveryCostDays', 'Days');
     replaceWithSelect(this.element, "lengthThirds", LENGTH_THIRD_OPTIONS);
     replaceWithSelect(this.element, "danger", DANGER_OPTIONS);
     const dc = getDCConfiguration();

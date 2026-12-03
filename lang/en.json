@@ -17,7 +17,7 @@
   "MORELORD_JOURNEYS.Fields.DiscoveryDC": "Discovery DC",
   "MORELORD_JOURNEYS.Fields.ResourcesDC": "Resources DC",
   "MORELORD_JOURNEYS.Fields.NavigationDC": "Navigation DC",
-  "MORELORD_JOURNEYS.Actions.Create": "Create Journey",
+  "MORELORD_JOURNEYS.Actions.Create": "Start Journey",
   "MORELORD_JOURNEYS.Actions.BeginDay": "Begin Travel Day",
   "MORELORD_JOURNEYS.Actions.Continue": "Resolve and Continue",
   "MORELORD_JOURNEYS.Actions.CompleteDay": "Complete Travel Day",
