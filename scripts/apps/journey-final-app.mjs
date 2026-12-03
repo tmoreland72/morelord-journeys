@@ -1,6 +1,7 @@
-import { resolveNightDice, dangerDie, nightEncounterTiming } from "../domain/encounter-rules.mjs";
+import { resolveNightDice, encounterDie, nightEncounterTiming } from "../domain/encounter-rules.mjs";
+import { nightEncounterDie } from "../ui/encounter-die-controls.mjs";
 import { assignedWatchIndexes, campPeriods, campWatchAction } from "../domain/camp-watch-rules.mjs";
-import { nightEncountersEnabled, getNightCheckInterval } from "../core/journey-settings.mjs";
+import { nightEncountersEnabled, getNightCheckInterval, NIGHT_ENCOUNTER_DIE_SETTING } from "../core/journey-settings.mjs";
 import { getActiveJourney, saveActiveJourney } from "../foundry/settings-repository.mjs";
 import { campPerceptionRollService } from "../services/camp-perception-roll-service.mjs";
 import { JourneyV14Application as BaseJourneyApplication } from "./journey-v14-app.mjs";
@@ -32,9 +33,12 @@ export class JourneyFinalApplication extends BaseJourneyApplication {
       if (!journey.currentDay?.campfire && assignments.some(watch => campPeriods(watch).some(period => fireRequired.has(period.action)))) throw new Error("Craft, Cook, and Prepare require a campfire. Change those actions or light a fire.");
       const danger = Number(journey.routeSnapshot.danger);
       const intervalHours = getNightCheckInterval();
-      const roll = await new Roll((8 / intervalHours) + "d" + dangerDie(danger)).evaluate({ allowInteractive: false });
+      const selected = this.element.querySelector('[name="nightEncounterDie"]')?.value;
+      const dieFaces = encounterDie(danger, selected ? Number(selected) : nightEncounterDie(danger));
+      await game.settings.set("morelord-journeys", NIGHT_ENCOUNTER_DIE_SETTING, dieFaces);
+      const roll = await new Roll((8 / intervalHours) + "d" + dieFaces).evaluate({ allowInteractive: false });
       const results = roll.dice.flatMap(die => die.results.filter(entry => entry.active !== false).map(entry => entry.result));
-      const result = resolveNightDice({ danger, results, intervalHours, campfire: Boolean(journey.currentDay.campfire) });
+      const result = resolveNightDice({ danger, dieFaces, results, intervalHours, campfire: Boolean(journey.currentDay.campfire) });
       for (const encounter of result.encounters) {
         const selected = watches.find(entry => assignedWatchIndexes(entry).includes(encounter.watchIndex));
         Object.assign(encounter, { watcherActorUuid: selected?.actorUuid ?? null, watcherActorName: selected?.actorName ?? "Unwatched", campAction: campWatchAction(selected, encounter.watchIndex) ?? null, unwatched: !selected });

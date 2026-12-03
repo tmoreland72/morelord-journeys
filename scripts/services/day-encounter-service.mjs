@@ -1,7 +1,7 @@
 import { createJourneyChatRequest } from "./chat-roll-service.mjs";
 import { getActiveJourney, saveActiveJourney } from "../foundry/settings-repository.mjs";
 
-import { resolveDayEncounterChecks, dangerDie, resolveDangerDice } from "../domain/encounter-rules.mjs";
+import { resolveDayEncounterChecks, encounterDie, resolveDangerDice } from "../domain/encounter-rules.mjs";
 import { getMorelordSocketChannel, JOURNEY_STATE_SERIAL_KEY } from "../core/morelord-core-socket-service.mjs";
 import { requestRecipientForActor, activeGM } from "./client-request-routing-service.mjs";
 import { actorIdentity } from "../../../morelord-core/scripts/ui/actor-identity.js";
@@ -24,7 +24,7 @@ class DayEncounterService extends EventTarget {
     globalThis.Hooks?.on("updateSetting", setting => {
       if (game.user.isGM && setting.key === "morelord-journeys.activeJourney") this.dispatchEvent(new Event("updated"));
     });
-    this.#channel.on("dayEncounter.requestParty", (_data, execution) => this.#requestParty(execution), { serialize: JOURNEY_STATE_SERIAL_KEY });
+    this.#channel.on("dayEncounter.requestParty", (data, execution) => this.#requestParty(execution, data.dieFaces), { serialize: JOURNEY_STATE_SERIAL_KEY });
     this.#channel.on("dayEncounter.resend", (data, execution) => this.#resend(data.requestId, execution), { serialize: JOURNEY_STATE_SERIAL_KEY });
     this.#channel.on("dayEncounter.roll", (data, execution) => this.#roll(data.requestId, execution), { serialize: JOURNEY_STATE_SERIAL_KEY });
     this.#channel.on("dayEncounter.request", ({ request }, execution) => {
@@ -32,12 +32,12 @@ class DayEncounterService extends EventTarget {
     });
   }
 
-  async requestParty() {
+  async requestParty(dieFaces) {
     if (!game.user.isGM) throw new Error("Only a GM may request daytime encounters.");
-    return this.#channel.executeAsUser("dayEncounter.requestParty", {}, activeGM()?.id ?? game.user.id);
+    return this.#channel.executeAsUser("dayEncounter.requestParty", { dieFaces }, activeGM()?.id ?? game.user.id);
   }
 
-  async #requestParty(execution) {
+  async #requestParty(execution, override) {
     if (!game.user.isGM || !game.users.get(execution.senderUserId)?.isGM) throw new Error("Only a GM may request daytime encounters.");
     const journey = await getActiveJourney();
     if (journey?.phase !== "encounters") throw new Error("The journey is not in Day Encounters.");
@@ -46,7 +46,7 @@ class DayEncounterService extends EventTarget {
     if (!journey.travelers.length) throw new Error("The journey has no travelers.");
     const danger = Number(journey.routeSnapshot.danger);
     const checks = 1;
-    const dieFaces = dangerDie(danger);
+    const dieFaces = encounterDie(danger, override);
     const requests = [];
     for (const traveler of journey.travelers) {
       const actor = await fromUuid(traveler.actorUuid);
@@ -120,7 +120,7 @@ class DayEncounterService extends EventTarget {
     const results = roll.dice.flatMap(die => die.results.filter(result => result.active !== false).map(result => result.result));
     const travelerRolls = [...(journey.currentDay.dayEncounterResults ?? []), { actorUuid: request.actorUuid, actorName: request.actorName, results }];
     const outcome = request.rulesVersion === 2
-      ? { ...resolveDangerDice({ danger: request.danger, results: travelerRolls.flatMap(entry => entry.results) }), method: "partyDice", checksPerTraveler: 1, travelerRolls }
+      ? { ...resolveDangerDice({ danger: request.danger, dieFaces: request.dieFaces, results: travelerRolls.flatMap(entry => entry.results) }), method: "partyDice", checksPerTraveler: 1, travelerRolls }
       : resolveDayEncounterChecks({ danger: request.checks, dieFaces: request.dieFaces, travelerRolls });
     journey.currentDay.dayEncounterResults = travelerRolls;
     journey.currentDay.pendingDayEncounterRolls = journey.currentDay.pendingDayEncounterRolls.filter(item => item.id !== requestId);

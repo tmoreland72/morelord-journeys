@@ -1,4 +1,5 @@
 import { rejectNightEncounter } from "../domain/reject-night-encounter.mjs";
+import { createEncounterDieControl } from "../ui/encounter-die-controls.mjs";
 import { completeChatRoll } from "../../../morelord-core/scripts/services/chat-roll-requests.js";
 import { JOURNEY_STATE_SERIAL_KEY } from "../core/morelord-core-socket-service.mjs";
 import { nightEncounterTiming } from "../domain/encounter-rules.mjs";
@@ -159,7 +160,7 @@ export class JourneyCampApplication extends BaseJourneyApplication {
     validation.dataset.tone = "danger";
     validation.hidden = true;
     panel.append(validation);
-    if (nightEncountersEnabled(context.journey) && !nightEncounter) {
+    if (game.user.isGM && nightEncountersEnabled(context.journey) && !nightEncounter) {
       const rollNight = document.createElement("button");
       rollNight.type = "button";
       rollNight.dataset.action = "rollNightEncounter";
@@ -175,7 +176,7 @@ export class JourneyCampApplication extends BaseJourneyApplication {
       nightHelp.innerHTML = '<i class="fa-solid fa-circle-question"></i>';
       const nightControls = document.createElement("div");
       nightControls.className = "ml-cluster journey-night-controls";
-      nightControls.append(rollNight, nightHelp);
+      nightControls.append(createEncounterDieControl({ danger: Number(context.journey.routeSnapshot.danger), night: true }), rollNight, nightHelp);
       panel.append(nightControls);
     }
     const night = nightEncounter;

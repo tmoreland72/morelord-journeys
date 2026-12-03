@@ -490,12 +490,12 @@ export class JourneyApplication extends HandlebarsApplicationMixin(ApplicationV2
 
   static async #showEncounterOutcomes(event) {
     event.preventDefault();
-    await foundry.applications.api.DialogV2.prompt({ title: "Day Encounter Dice", danger: true, content: '<div class="ml-app ml-app-shell ml-dialog-shell"><p>Danger 0–5 selects d20, d12, d10, d8, d6, d4. Each traveler rolls once. Pool all results: each 1 triggers an encounter; maximums cancel encounters except on d4 and d6. Only GMs see results.</p></div>', ok: { label: "Close" } });
+    await foundry.applications.api.DialogV2.prompt({ title: "Day Encounter Dice", danger: true, content: '<div class="ml-app ml-app-shell ml-dialog-shell"><p>Danger 0–5 selects d20, d12, d10, d8, d6, d4 by default. Encounter die override changes this request only. Each traveler rolls once. Pool all results: each 1 triggers an encounter; maximums cancel encounters except on d4 and d6. Only GMs see results.</p></div>', ok: { label: "Close" } });
   }
 
   static async #showNightEncounterOutcomes(event) {
     event.preventDefault();
-    await foundry.applications.api.DialogV2.prompt({ title: "Night Encounter Dice", danger: true, content: '<div class="ml-app ml-app-shell ml-dialog-shell"><p>Use the Danger die: 0–5 selects d20, d12, d10, d8, d6, d4. Roll once per watch, or once per hour using Journeys Settings. Pool the eight-hour night before play. Each 1 triggers an encounter; a campfire also triggers on 2. Maximums cancel the latest triggered periods first, except on d4 and d6. Resolve each remaining encounter at its listed time. One Perception check covers each affected watch. The GM decides encounter type and actual rest interruptions. This method does not award the old d100 Peaceful Rest result.</p></div>', ok: { label: "Close" } });
+    await foundry.applications.api.DialogV2.prompt({ title: "Night Encounter Dice", danger: true, content: '<div class="ml-app ml-app-shell ml-dialog-shell"><p>Select Night encounter die beside Roll Night Encounter. It remembers the last world choice; before the first choice it uses the Danger die. Roll once per watch, or once per hour using Journeys Settings. Pool the eight-hour night before play. Each 1 triggers an encounter; a campfire also triggers on 2. Maximums cancel the latest triggered periods first, except on d4 and d6. Resolve each remaining encounter at its listed time. One Perception check covers each affected watch. The GM decides encounter type and actual rest interruptions. This method does not award the old d100 Peaceful Rest result.</p></div>', ok: { label: "Close" } });
   }
 
   static async #requestForcedMarchRolls(event) {

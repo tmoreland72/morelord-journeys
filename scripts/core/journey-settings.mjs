@@ -11,6 +11,7 @@ export const NIGHT_ENCOUNTER_CONFIGURATION_SETTING = "nightEncounterConfiguratio
 export const getNightEncounterConfiguration = () => nightEncounterConfiguration(game.settings.get(MODULE_ID, NIGHT_ENCOUNTER_CONFIGURATION_SETTING) ?? {});
 
 export const DAY_ENCOUNTER_DIE_SETTING = "dayEncounterDie";
+export const NIGHT_ENCOUNTER_DIE_SETTING = "nightEncounterDie";
 
 export const SUPPRESS_SLEEP_DEPRIVATION_EXHAUSTION_SETTING = "suppressSleepDeprivationExhaustion";
 export const NIGHT_ENCOUNTERS_SETTING = "enableNightEncounters";
@@ -31,6 +32,10 @@ export const DEFAULT_DC_CONFIGURATION = Object.freeze({
 export const JOURNEY_PLANNER_DEFAULTS_SETTING = "journeyPlannerDefaults";
 
 export function registerJourneySettings() {
+  game.settings.register(MODULE_ID, NIGHT_ENCOUNTER_DIE_SETTING, {
+    name: "Last night encounter die", scope: "world", config: false,
+    type: Number, default: 0, restricted: true
+  });
   game.settings.register(MODULE_ID, "savedJourneys", {
     name: "Saved journey setups", scope: "world", config: false,
     type: Object, default: { entries: [] }, restricted: true
@@ -65,7 +70,7 @@ export function registerJourneySettings() {
     scope: "world", config: false, type: Boolean, default: false, restricted: true
   });
   game.settings.register(MODULE_ID, NIGHT_ENCOUNTERS_SETTING, {
-    name: "Enable Night Encounters", hint: "Check for encounters during Camp using the Danger die.",
+    name: "Enable Night Encounters", hint: "Check for encounters during Camp using the selected night encounter die.",
     scope: "world", config: false, type: Boolean, default: true, restricted: true
   });
   game.settings.register(MODULE_ID, SLEEP_AND_SHELTER_SETTING, {

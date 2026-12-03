@@ -99,7 +99,7 @@ Choose Slow (⅔ day and foraging advantage), Normal (1 day), Fast (1⅓ days, f
 
 Danger selects the encounter die: 0 → d20, 1 → d12, 2 → d10, 3 → d8, 4 → d6, 5 → d4. Each traveler rolls once during the day, including at Danger 0. Each 1 triggers an encounter. Maximums cancel encounters across the pool, except on d4 and d6. The count cannot be negative. Stopped travel skips daytime checks. There is no configurable encounter die.
 
-Select **Request Party Day Encounter Rolls**. Each active owning player receives a roll button for their character; the GM receives requests for absent players. Results are hidden from players and private roll cards are visible only to GMs. Wait for all requests to resolve before continuing; use Resend for an outstanding request. Route Traffic is no longer used.
+Select **Request Encounters Roll**. Each active owning player receives a roll button for their character; the GM receives requests for absent players. Results are hidden from players and private roll cards are visible only to GMs. Wait for all requests to resolve before continuing; use Resend for an outstanding request. Route Traffic is no longer used.
 
 When a complication occurs, **Open Morelord Encounters** appears as an orange action button. If Morelord Encounters is not installed, Journeys explains how to enable it.
 
@@ -155,7 +155,7 @@ Selecting Craft displays a GM reminder and an orange **Open Morelord Craftworks 
 
 ### Rolling night encounters
 
-Use the same Danger die at night. By default, roll four dice, one for each two-hour watch. **Journeys Settings → Encounter Dice → Night encounter frequency** can instead select eight hourly checks. Roll the whole night as a pool before playing it out: a 1 triggers an encounter, or a 1 or 2 with a visible campfire. Maximums cancel the latest triggered periods first, except on d4 and d6. Surviving encounters retain their hour range and watch. Each affected watch automatically gets one Perception request as a chat card with a single **Roll** button. **Roll** opens the D&D 5e Perception dialog, including when the GM rolls for an offline or disconnected owner. Take a Watch starts as a normal roll. Any other camp action starts the dialog at disadvantage. Resolve and Continue waits for pending watch Perception checks. The GM chooses combat or non-combat and records each encounter’s actual rest interruptions. Weather, tents, and stopped travel do not modify these dice. The old d100 Peaceful Rest result is no longer generated; saved historical outcomes and existing rest benefits remain supported.
+Choose **Night encounter die** inline beside **Roll Night Encounter** (next update after 0.6.3). It remembers the last world selection; before the first selection it uses the current Danger die. By default, roll four dice, one for each two-hour watch. **Journeys Settings → Encounter Dice → Night encounter frequency** can instead select eight hourly checks. Roll the whole night as a pool before playing it out: a 1 triggers an encounter, or a 1 or 2 with a visible campfire. Maximums cancel the latest triggered periods first, except on d4 and d6. Surviving encounters retain their hour range and watch. Each affected watch automatically gets one Perception request as a chat card with a single **Roll** button. **Roll** opens the D&D 5e Perception dialog, including when the GM rolls for an offline or disconnected owner. Take a Watch starts as a normal roll. Any other camp action starts the dialog at disadvantage. Resolve and Continue waits for pending watch Perception checks. The GM chooses combat or non-combat and records each encounter’s actual rest interruptions. Weather, tents, and stopped travel do not modify these dice. The old d100 Peaceful Rest result is no longer generated; saved historical outcomes and existing rest benefits remain supported.
 
 A fire remains required for Craft, Cook, and Prepare. Night encounters can be disabled independently from Sleep & Shelter using journey step choices.
 
@@ -282,3 +282,14 @@ In **Sleep & Shelter**, the GM sees a **Long Rest Recovery** callout containing 
 **Days** under **Route Length**, **Days** under **Time Delay**, and **Days remaining** use Core number components. Route Length accepts integers from 0 to 100 and initially uses 4 unless saved planner defaults apply. Time Delay starts at 0 and has no fixed upper bound. Days remaining starts at the journey's current remaining whole days and has a minimum of 0. **Thirds** and **Additional thirds** remain dropdowns. Route Length must still have positive total days/thirds; **Apply Adjustment** at zero remaining distance still marks arrival.
 
 Confirmation **Yes** actions, including **End Journey**, use Core's orange primary style. Destructive confirmations still default to **No** and closing cancels.
+
+
+## Encounter die controls (next update)
+
+These controls are in development after version 0.6.3.
+
+In **Day Encounters**, the GM's **Encounter die override** section contains **Day encounter die**. It starts at **Use Danger die (dN)** for the current Danger score: 0 = d20, 1 = d12, 2 = d10, 3 = d8, 4 = d6, 5 = d4. Choose d4, d6, d8, d10, d12, d20, or d100 to override it before **Request Encounters Roll**. Each traveler still rolls once. The next encounter step starts on its own Danger die; daytime overrides are not remembered. The selected die is fixed in pending requests and reused by Resend and the GM fallback for offline players. Results remain GM-only.
+
+In **Camp**, **Night encounter die** offers the same seven dice inline beside **Roll Night Encounter**. Choosing a die saves it immediately as a GM-only world setting. The last selected or rolled die is the default on later nights, even if Danger changes or another journey starts. Until a die has been used, the current Danger die is the initial default. For example, selecting d12 retains d12 on the next night with Danger 5. This control appears only before the night has been rolled and only for the GM. Frequency still comes from **Night encounter frequency**: four two-hour checks or eight hourly checks.
+
+Both workflows validate and resolve against the selected die. A 1 triggers an encounter; a visible campfire also triggers on 2 at night. Maximums cancel encounters on d8, d10, d12, d20, and d100; d4 and d6 do not cancel. Existing saved rolls and pending requests keep their original die and results.

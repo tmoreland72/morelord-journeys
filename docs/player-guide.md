@@ -116,3 +116,8 @@ In **Sleep & Shelter**, the GM sees a **Long Rest Recovery** callout containing 
 **Days** under **Route Length**, **Days** under **Time Delay**, and **Days remaining** use Core number components. Route Length accepts integers from 0 to 100 and initially uses 4 unless saved planner defaults apply. Time Delay starts at 0 and has no fixed upper bound. Days remaining starts at the journey's current remaining whole days and has a minimum of 0. **Thirds** and **Additional thirds** remain dropdowns. Route Length must still have positive total days/thirds; **Apply Adjustment** at zero remaining distance still marks arrival.
 
 Confirmation **Yes** actions, including **End Journey**, use Core's orange primary style. Destructive confirmations still default to **No** and closing cancels.
+
+
+## Encounter die selection (next update)
+
+In development after 0.6.3, the GM can override the daytime Danger die before sending requests. Your request uses that selected die; Resend keeps it unchanged and results remain GM-only. The GM can also choose a night encounter die that is remembered for subsequent nights. Player controls and the number of checks remain unchanged.

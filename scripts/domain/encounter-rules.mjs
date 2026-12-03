@@ -7,9 +7,16 @@ export function dangerDie(danger) {
 }
 
 // Pool before play: maximums cancel the latest triggered slots first.
-export function resolveDangerDice({ danger, results, campfire = false }) {
-  const dieFaces = dangerDie(danger);
-  if (results.some(value => !Number.isInteger(value) || value < 1 || value > dieFaces)) throw new Error("Encounter dice must match the Danger die.");
+export function encounterDie(danger, override) {
+  const fallback = dangerDie(danger);
+  if (override == null || override === "") return fallback;
+  if (!DAY_ENCOUNTER_DICE.includes(override)) throw new Error("Choose a supported encounter die.");
+  return override;
+}
+
+export function resolveDangerDice({ danger, dieFaces: override, results, campfire = false }) {
+  const dieFaces = encounterDie(danger, override);
+  if (results.some(value => !Number.isInteger(value) || value < 1 || value > dieFaces)) throw new Error("Encounter dice must match the selected die.");
   const triggers = results.flatMap((value, index) => value <= (campfire ? 2 : 1) ? [index] : []);
   const maximums = results.filter(value => value === dieFaces).length;
   const cancellations = dieFaces > 6 ? Math.min(triggers.length, maximums) : 0;
@@ -19,9 +26,9 @@ export function resolveDangerDice({ danger, results, campfire = false }) {
     outcome: encounterIndexes.length ? "encounter" : "none" };
 }
 
-export function resolveNightDice({ danger, results, campfire = false, intervalHours = 2 }) {
+export function resolveNightDice({ danger, dieFaces, results, campfire = false, intervalHours = 2 }) {
   if (![1, 2].includes(intervalHours) || results.length !== 8 / intervalHours) throw new Error("Roll once per hour or two-hour watch for the eight-hour night.");
-  const resolved = resolveDangerDice({ danger, results, campfire });
+  const resolved = resolveDangerDice({ danger, dieFaces, results, campfire });
   return { ...resolved, method: "nightDice", intervalHours, outcome: resolved.encounterCount ? "encounter" : "uneventful",
     encounters: resolved.encounterIndexes.map(index => ({ id: "night-" + index, slotIndex: index, startHour: index * intervalHours, endHour: (index + 1) * intervalHours, watchIndex: Math.floor(index * intervalHours / 2) })) };
 }

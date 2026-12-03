@@ -137,3 +137,10 @@ In **Sleep & Shelter**, the GM sees a **Long Rest Recovery** callout containing 
 **Days** under **Route Length**, **Days** under **Time Delay**, and **Days remaining** use Core number components. Route Length accepts integers from 0 to 100 and initially uses 4 unless saved planner defaults apply. Time Delay starts at 0 and has no fixed upper bound. Days remaining starts at the journey's current remaining whole days and has a minimum of 0. **Thirds** and **Additional thirds** remain dropdowns. Route Length must still have positive total days/thirds; **Apply Adjustment** at zero remaining distance still marks arrival.
 
 Confirmation **Yes** actions, including **End Journey**, use Core's orange primary style. Destructive confirmations still default to **No** and closing cancels.
+
+
+### Encounter die controls (next update after 0.6.3)
+
+The Camp inline **Night encounter die** remembers the last world choice. Before first use it defaults to the Danger die. Day Encounters has **Encounter die override**, initially **Use Danger die (dN)**, which resets on the next step. Both selectors offer d4, d6, d8, d10, d12, d20, and d100. Saved requests/results retain their chosen die. Shared Core form, field-group, and cluster components provide the controls without local control styling.
+
+Dev1 regression: run `verifyEncounterDice` from `scripts/testing/encounter-dice.mjs` through Core `runInGameTests`. It restores settings, deletes its fixture actor/messages, and verifies remembered night selection, native night/day rolls, offline GM fallback, frozen requests, and daytime reset. Evidence: `test/in-game-reports/2026-12-03-encounter-dice.json`; dark/light 1000px/560px captures use the same date and `night-die` or `day-die-override` prefix.

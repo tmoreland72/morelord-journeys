@@ -1,3 +1,4 @@
+import { createEncounterDieControl } from "../ui/encounter-die-controls.mjs";
 import { dayEncounterService } from "../services/day-encounter-service.mjs";
 import { actorIdentity } from "../../../morelord-core/scripts/ui/actor-identity.js";
 import { getActiveJourney, saveActiveJourney } from "../foundry/settings-repository.mjs";
@@ -143,6 +144,7 @@ export class JourneyOrchestrationApplication extends BaseJourneyApplication {
     panel.className = "ml-stack journey-encounter-check";
     if (!context.journey.currentDay?.encounterCheck && !context.journey.currentDay?.pendingDayEncounterRolls?.length) {
       const roll = button("rollEncounterChecks", "Request Encounters Roll");
+      if (game.user.isGM) panel.append(createEncounterDieControl({ danger: Number(context.journey.routeSnapshot.danger) }));
       roll.disabled = !game.user.isGM;
       roll.disabled ||= context.journey.currentDay?.pace === "stopped";
       panel.append(roll);
@@ -206,7 +208,8 @@ export class JourneyOrchestrationApplication extends BaseJourneyApplication {
     event.preventDefault();
     if (target) target.disabled = true;
     try {
-      await dayEncounterService.requestParty();
+      const selected = this.element.querySelector('[name="dayEncounterDieOverride"]')?.value;
+      await dayEncounterService.requestParty(selected ? Number(selected) : undefined);
       await this.render({ force: true });
     } catch (error) { ui.notifications.error(error.message); }
     finally { if (target) target.disabled = false; }

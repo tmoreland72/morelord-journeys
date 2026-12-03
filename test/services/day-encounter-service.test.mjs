@@ -84,6 +84,22 @@ test("Danger zero requests one d20 per traveler; non-GMs cannot request checks",
   game.user=gm;
 });
 
+test("day overrides are validated on the GM and frozen in pending requests", async () => {
+  reset(5);
+  await assert.rejects(dayEncounterService.requestParty(16), /supported encounter die/);
+  assert.equal(stored.currentDay.pendingDayEncounterRolls, undefined);
+  await dayEncounterService.requestParty(6);
+  assert.ok(sent.every(packet => packet.data.request.dieFaces === 6));
+  for (const packet of sent) await handlers.get("journeys.dayEncounter").handler(
+    { requestId: packet.data.request.id }, { actor: actors.find(a => a.uuid === packet.data.request.actorUuid) }
+  );
+  assert.equal(stored.currentDay.encounterCheck.danger, 5);
+  assert.equal(stored.currentDay.encounterCheck.dieFaces, 6);
+  reset(5);
+  await dayEncounterService.requestParty();
+  assert.ok(sent.every(packet => packet.data.request.dieFaces === 4), "Next request defaults to Danger again");
+});
+
 
 test("resending uses the serialized GM channel and does not duplicate rolls", async () => {
   reset(); await dayEncounterService.requestParty();
