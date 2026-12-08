@@ -298,3 +298,8 @@ Both workflows validate and resolve against the selected die. A 1 triggers an en
 ## Planner and day controls (next update)
 
 After version 0.6.3, the planner primary action is **Start Journey**. It starts a fresh journey using the current planner setup; the underlying action and saved setup keys are unchanged. Every editable whole-day value uses Core number controls: **Days** in **Route Length**, **Days remaining** in **Adjust Remaining Travel**, **Days** in encounter **Time Delay**, and **Days** in Discovery **Time Cost**. Discovery Time Cost defaults to 0, accepts whole numbers of 0 or more with no fixed maximum, and is disabled at 0 after a failed check because no time is charged. Use **Thirds** to add 0, one third, or two thirds of a day. Investigating successfully charges the entered days plus thirds; ignoring the lead can remain at 0.
+
+
+## Party Overview
+
+The development build contributes the active Journey to Core's [Party Overview](https://morelordgaming.com/docs/morelord-core#party-overview). Players see a Journey only when one of their permitted characters is a traveler. **Open Journey** remains GM-only. The overview adds no location or arrival workflows. This integration is not yet included in a published release.

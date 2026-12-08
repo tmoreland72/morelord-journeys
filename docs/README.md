@@ -63,3 +63,10 @@ In **Sleep & Shelter**, the GM sees a **Long Rest Recovery** callout containing 
 **Days** under **Route Length**, **Days** under **Time Delay**, and **Days remaining** use Core number components. Route Length accepts integers from 0 to 100 and initially uses 4 unless saved planner defaults apply. Time Delay starts at 0 and has no fixed upper bound. Days remaining starts at the journey's current remaining whole days and has a minimum of 0. **Thirds** and **Additional thirds** remain dropdowns. Route Length must still have positive total days/thirds; **Apply Adjustment** at zero remaining distance still marks arrival.
 
 Confirmation **Yes** actions, including **End Journey**, use Core's orange primary style. Destructive confirmations still default to **No** and closing cancels.
+
+
+<div id="party-overview"></div>
+
+## Party Overview
+
+The development build contributes permitted records to Core's **Party Overview**, opened with **Morelord Party Activity** under Token Controls. **Character** and **Module** narrow the view; Open actions return to this module's existing workflows. No separate persistent log is created. See the [Core Party Overview guide](https://morelordgaming.com/docs/morelord-core#party-overview) for procurement, visibility, and history limits. This integration is not yet included in a published release.

@@ -79,7 +79,13 @@ Hooks.once("ready", async () => {
       return travel.getContext();
     }
   });
-  const api = Object.freeze({ open, createJourney, createRoute, validateJourney, validateRoute, engine: Object.freeze({ ...engine }), repository: Object.freeze({ clearActiveJourney, getActiveJourney, saveActiveJourney }), travel, applications: Object.freeze({ JourneyApplication }), coreAccess, roleRolls: roleRollService, campPerceptionRolls: campPerceptionRollService, foragingRolls: foragingRollService, forcedMarchRolls: forcedMarchRollService, supplyConsequences: supplyConsequenceService, getAccess: () => coreAccess.snapshot(), refreshEntitlements: options => coreAccess.refresh(options) });
+  const api = Object.freeze({ partyOverview: async ({actors, actorUuid, user}) => {
+    const journey = await getActiveJourney();
+    const allowed = new Set(actors.flatMap(actor => [actor.id, actor.uuid]));
+    if (!journey || (!user.isGM || actorUuid) && !(journey.travelers ?? []).some(traveler => allowed.has(traveler.actorUuid ?? traveler.uuid ?? traveler.actorId))) return {};
+    const history = (journey.log ?? []).filter(entry => ['journeyReady', 'dayCompleted', 'journeyArrived'].includes(entry.type)).map(entry => ({id: `${journey.id}:${entry.id}`, at: entry.timestamp, name: journey.name, detail: entry.type === 'journeyReady' ? 'Journey prepared' : entry.type === 'journeyArrived' ? 'Journey arrived' : `Travel day ${entry.dayNumber} completed`, openLabel: 'Open Journey', open: user.isGM ? open : undefined, disabledReason: 'Only a GM can open Journeys.'}));
+    return {history, activities: [{name: journey.name, detail: `Journey · ${journey.status} · Day ${journey.dayNumber}`, openLabel: 'Open Journey', open: user.isGM ? open : undefined, disabledReason: 'Only a GM can open Journeys.'}]};
+  }, open, createJourney, createRoute, validateJourney, validateRoute, engine: Object.freeze({ ...engine }), repository: Object.freeze({ clearActiveJourney, getActiveJourney, saveActiveJourney }), travel, applications: Object.freeze({ JourneyApplication }), coreAccess, roleRolls: roleRollService, campPerceptionRolls: campPerceptionRollService, foragingRolls: foragingRollService, forcedMarchRolls: forcedMarchRollService, supplyConsequences: supplyConsequenceService, getAccess: () => coreAccess.snapshot(), refreshEntitlements: options => coreAccess.refresh(options) });
   game.modules.get(MODULE_ID).api = api;
   globalThis.MorelordJourneys = api;
   console.info(`${MODULE_ID} | Ready for Foundry v14 · ${coreAccess.snapshot().tier}`);

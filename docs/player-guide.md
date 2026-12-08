@@ -121,3 +121,8 @@ Confirmation **Yes** actions, including **End Journey**, use Core's orange prima
 ## Encounter die selection (next update)
 
 In development after 0.6.3, the GM can override the daytime Danger die before sending requests. Your request uses that selected die; Resend keeps it unchanged and results remain GM-only. The GM can also choose a night encounter die that is remembered for subsequent nights. Player controls and the number of checks remain unchanged.
+
+
+## Party Overview
+
+The development build contributes the active Journey to Core's [Party Overview](https://morelordgaming.com/docs/morelord-core#party-overview). Players see a Journey only when one of their permitted characters is a traveler. **Open Journey** remains GM-only. The overview adds no location or arrival workflows. This integration is not yet included in a published release.
