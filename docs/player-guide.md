@@ -4,7 +4,7 @@ description: Respond to journey checks, manage travel supplies, and resolve camp
 slug: morelord-journeys/player-guide
 product: morelord-journeys
 audience: player
-version: 0.6.3
+version: 0.7.0
 foundry: 14
 order: 20
 ---
@@ -107,7 +107,7 @@ Disabled steps are still passed over normally. Skip Step is absent while plannin
 
 ## Camp, rest, and numeric controls
 
-Morelord Core 0.9.7 or later supplies these controls. **Encounter Interruption** uses a compact **Duration (hours)** number component, with minus/plus actions, whole hours from 0 to 8, and a default of 1. Direct typing remains disabled. At 0, the encounter does not interrupt the rest; at 8, the increment action is disabled. Disabled bounds explain why.
+Morelord Core 0.10.0 or later supplies these controls. **Encounter Interruption** uses a compact **Duration (hours)** number component, with minus/plus actions, whole hours from 0 to 8, and a default of 1. Direct typing remains disabled. At 0, the encounter does not interrupt the rest; at 8, the increment action is disabled. Disabled bounds explain why.
 
 Each night encounter has an **Optional combat encounter** callout with **Open Morelord Encounters**, matching the Camp Downtime callout. Its button retains that encounter's watch and Perception context. It is optional: the GM still chooses combat or non-combat.
 
@@ -118,11 +118,11 @@ In **Sleep & Shelter**, the GM sees a **Long Rest Recovery** callout containing 
 Confirmation **Yes** actions, including **End Journey**, use Core's orange primary style. Destructive confirmations still default to **No** and closing cancels.
 
 
-## Encounter die selection (next update)
+## Encounter die selection (version 0.7.0)
 
-In development after 0.6.3, the GM can override the daytime Danger die before sending requests. Your request uses that selected die; Resend keeps it unchanged and results remain GM-only. The GM can also choose a night encounter die that is remembered for subsequent nights. Player controls and the number of checks remain unchanged.
+In version 0.7.0, the GM can override the daytime Danger die before sending requests. Your request uses that selected die; Resend keeps it unchanged and results remain GM-only. The GM can also choose a night encounter die that is remembered for subsequent nights. Player controls and the number of checks remain unchanged.
 
 
 ## Party Overview
 
-The development build contributes the active Journey to Core's [Party Overview](https://morelordgaming.com/docs/morelord-core#party-overview). Players see a Journey only when one of their permitted characters is a traveler. **Open Journey** remains GM-only. The overview adds no location or arrival workflows. This integration is not yet included in a published release.
+Version 0.7.0 contributes the active Journey to Core's [Party Overview](https://morelordgaming.com/docs/morelord-core#party-overview). Players see a Journey only when one of their permitted characters is a traveler. **Open Journey** remains GM-only. The overview adds no location or arrival workflows. Available in version 0.7.0.

@@ -4,7 +4,7 @@ description: Install, configure, and run complete expeditions with Morelord Jour
 slug: morelord-journeys/gm-manual
 product: morelord-journeys
 audience: game-master
-version: 0.6.3
+version: 0.7.0
 foundry: 14
 order: 10
 ---
@@ -17,7 +17,7 @@ The **Morelord Journeys** button on **Token Controls**, and the expedition dashb
 
 - Foundry Virtual Tabletop v14
 - D&D 5e system 5.3 or later
-- Morelord Core 0.9.7 or later
+- Morelord Core 0.10.0 or later
 - GM permission in the world
 
 Morelord Encounters is recommended for encounter construction. Morelord Craftworks is optional and adds Gather and Craft handoffs. Morelord Downtime is optional. When it is active, Camp shows **Open Downtime**.
@@ -273,7 +273,7 @@ Disabled steps are still passed over normally. Skip Step is absent while plannin
 
 ## Camp, rest, and numeric controls
 
-Morelord Core 0.9.7 or later supplies these controls. **Encounter Interruption** uses a compact **Duration (hours)** number component, with minus/plus actions, whole hours from 0 to 8, and a default of 1. Direct typing remains disabled. At 0, the encounter does not interrupt the rest; at 8, the increment action is disabled. Disabled bounds explain why.
+Morelord Core 0.10.0 or later supplies these controls. **Encounter Interruption** uses a compact **Duration (hours)** number component, with minus/plus actions, whole hours from 0 to 8, and a default of 1. Direct typing remains disabled. At 0, the encounter does not interrupt the rest; at 8, the increment action is disabled. Disabled bounds explain why.
 
 Each night encounter has an **Optional combat encounter** callout with **Open Morelord Encounters**, matching the Camp Downtime callout. Its button retains that encounter's watch and Perception context. It is optional: the GM still chooses combat or non-combat.
 
@@ -284,7 +284,7 @@ In **Sleep & Shelter**, the GM sees a **Long Rest Recovery** callout containing 
 Confirmation **Yes** actions, including **End Journey**, use Core's orange primary style. Destructive confirmations still default to **No** and closing cancels.
 
 
-## Encounter die controls (next update)
+## Encounter die controls (version 0.7.0)
 
 These controls are in development after version 0.6.3.
 
@@ -295,11 +295,11 @@ In **Camp**, **Night encounter die** offers the same seven dice in **Encounter d
 Both workflows validate and resolve against the selected die. A 1 triggers an encounter; a visible campfire also triggers on 2 at night. Maximums cancel encounters on d8, d10, d12, d20, and d100; d4 and d6 do not cancel. Existing saved rolls and pending requests keep their original die and results.
 
 
-## Planner and day controls (next update)
+## Planner and day controls (version 0.7.0)
 
-After version 0.6.3, the planner primary action is **Start Journey**. It starts a fresh journey using the current planner setup; the underlying action and saved setup keys are unchanged. Every editable whole-day value uses Core number controls: **Days** in **Route Length**, **Days remaining** in **Adjust Remaining Travel**, **Days** in encounter **Time Delay**, and **Days** in Discovery **Time Cost**. Discovery Time Cost defaults to 0, accepts whole numbers of 0 or more with no fixed maximum, and is disabled at 0 after a failed check because no time is charged. Use **Thirds** to add 0, one third, or two thirds of a day. Investigating successfully charges the entered days plus thirds; ignoring the lead can remain at 0.
+In version 0.7.0, the planner primary action is **Start Journey**. It starts a fresh journey using the current planner setup; the underlying action and saved setup keys are unchanged. Every editable whole-day value uses Core number controls: **Days** in **Route Length**, **Days remaining** in **Adjust Remaining Travel**, **Days** in encounter **Time Delay**, and **Days** in Discovery **Time Cost**. Discovery Time Cost defaults to 0, accepts whole numbers of 0 or more with no fixed maximum, and is disabled at 0 after a failed check because no time is charged. Use **Thirds** to add 0, one third, or two thirds of a day. Investigating successfully charges the entered days plus thirds; ignoring the lead can remain at 0.
 
 
 ## Party Overview
 
-The development build contributes the active Journey to Core's [Party Overview](https://morelordgaming.com/docs/morelord-core#party-overview). Players see a Journey only when one of their permitted characters is a traveler. **Open Journey** remains GM-only. The overview adds no location or arrival workflows. This integration is not yet included in a published release.
+Version 0.7.0 contributes the active Journey to Core's [Party Overview](https://morelordgaming.com/docs/morelord-core#party-overview). Players see a Journey only when one of their permitted characters is a traveler. **Open Journey** remains GM-only. The overview adds no location or arrival workflows. Available in version 0.7.0.

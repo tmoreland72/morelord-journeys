@@ -3,7 +3,7 @@ title: Morelord Journeys Documentation
 description: Plan and run structured D&D 5e travel days with supplies, player checks, encounters, foraging, and camp.
 slug: morelord-journeys
 product: morelord-journeys
-version: 0.6.3
+version: 0.7.0
 foundry: 14
 order: 0
 ---
@@ -42,7 +42,7 @@ Developer regression: in Dev1, import `plannerFooterCheck` from `scripts/testing
 
 Version 0.3.8 adds Long Rest chat actions after Sleep & Shelter, keeps planner actions visible, and corrects watch request labels. Requires Morelord Core 0.3.15 or later.
 
-Version 0.6.2 uses the same food sentence on the **Foraging outcome** and in the Expedition Log, and lists Camp by its watches until rest is resolved. Version 0.6.0 rolls skill checks and Constitution saves through the D&D 5e roll configuration dialog, shows **Open Downtime** on Camp when Morelord Downtime is active, and requires Morelord Core 0.9.7 or later. Chat cards show one **Roll** button. Roll updates refresh the open Journeys window in place. Version 0.5.0 opens Journeys from the **Token Controls** scene control and requires Morelord Core 0.6.0 or later. The **Morelord Journeys** button remains GM-only. Version 0.4.1 lets a rolled night encounter use a **Duration (hours)** of 0. Zero hours does not interrupt the long rest. Version 0.4.0 adds named saved journey setups. GMs can save a planner setup, choose it for a fresh expedition, rename it, or delete it; current actor inventories supply the new journey. See **Saved Journeys** in the GM manual.
+Version 0.6.2 uses the same food sentence on the **Foraging outcome** and in the Expedition Log, and lists Camp by its watches until rest is resolved. Version 0.6.0 rolls skill checks and Constitution saves through the D&D 5e roll configuration dialog, shows **Open Downtime** on Camp when Morelord Downtime is active, and requires Morelord Core 0.10.0 or later. Chat cards show one **Roll** button. Roll updates refresh the open Journeys window in place. Version 0.5.0 opens Journeys from the **Token Controls** scene control and requires Morelord Core 0.6.0 or later. The **Morelord Journeys** button remains GM-only. Version 0.4.1 lets a rolled night encounter use a **Duration (hours)** of 0. Zero hours does not interrupt the long rest. Version 0.4.0 adds named saved journey setups. GMs can save a planner setup, choose it for a fresh expedition, rename it, or delete it; current actor inventories supply the new journey. See **Saved Journeys** in the GM manual.
 
 ## Skip Step
 
@@ -54,7 +54,7 @@ Disabled steps are still passed over normally. Skip Step is absent while plannin
 
 ## Camp, rest, and numeric controls
 
-Morelord Core 0.9.7 or later supplies these controls. **Encounter Interruption** uses a compact **Duration (hours)** number component, with minus/plus actions, whole hours from 0 to 8, and a default of 1. Direct typing remains disabled. At 0, the encounter does not interrupt the rest; at 8, the increment action is disabled. Disabled bounds explain why.
+Morelord Core 0.10.0 or later supplies these controls. **Encounter Interruption** uses a compact **Duration (hours)** number component, with minus/plus actions, whole hours from 0 to 8, and a default of 1. Direct typing remains disabled. At 0, the encounter does not interrupt the rest; at 8, the increment action is disabled. Disabled bounds explain why.
 
 Each night encounter has an **Optional combat encounter** callout with **Open Morelord Encounters**, matching the Camp Downtime callout. Its button retains that encounter's watch and Perception context. It is optional: the GM still chooses combat or non-combat.
 
@@ -69,4 +69,4 @@ Confirmation **Yes** actions, including **End Journey**, use Core's orange prima
 
 ## Party Overview
 
-The development build contributes permitted records to Core's **Party Overview**, opened with **Morelord Party Activity** under Token Controls. **Character** and **Module** narrow the view; Open actions return to this module's existing workflows. No separate persistent log is created. See the [Core Party Overview guide](https://morelordgaming.com/docs/morelord-core#party-overview) for procurement, visibility, and history limits. This integration is not yet included in a published release.
+Version 0.7.0 contributes permitted records to Core's **Party Overview**, opened with **Morelord Party Activity** under Token Controls. **Character** and **Module** narrow the view; Open actions return to this module's existing workflows. No separate persistent log is created. See the [Core Party Overview guide](https://morelordgaming.com/docs/morelord-core#party-overview) for procurement, visibility, and history limits. Available in version 0.7.0.

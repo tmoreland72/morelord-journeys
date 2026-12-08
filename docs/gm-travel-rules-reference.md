@@ -4,7 +4,7 @@ description: Detailed rules for movement, weather, encounters, discoveries, supp
 slug: morelord-journeys/gm-travel-rules
 product: morelord-journeys
 audience: game-master
-version: 0.6.3
+version: 0.7.0
 foundry: 14
 order: 15
 ---
@@ -280,7 +280,7 @@ A triggered encounter is highlighted as combat or non-combat; the GM may close J
 Lost navigation removes base pace progress but balances delays against extra travel, with a minimum of zero travel credit. Thus a ⅓-day encounter delay plus ⅓-day Press On produces zero credit after a lost-navigation day. Previously completed historical logs are retained.
 
 
-## Encounter die controls (next update)
+## Encounter die controls (version 0.7.0)
 
 These controls are in development after version 0.6.3.
 
